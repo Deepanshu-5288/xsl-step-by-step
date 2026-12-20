@@ -1,0 +1,149 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" sizes="any">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>XSL Step by Step — Learn XSLT from scratch</title>
+<meta name="description" content="A free, interactive XSLT tutorial — 16 parts, 32 live playgrounds, exercises with answers. Learn XSLT 1.0, 2.0, 3.0, XPath, XSL-FO, and real-world integration, one small step at a time.">
+<meta name="keywords" content="XSLT tutorial, XPath tutorial, XSL tutorial, learn XSLT, XSLT beginner, XSLT 2.0, XSLT 3.0, XSL-FO, XML transformation, XSLT playground, XSLT examples">
+<meta name="robots" content="index, follow">
+<meta name="author" content="XSL Step by Step">
+<link rel="canonical" href="https://deepanshu-5288.github.io/xsl-step-by-step/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deepanshu-5288.github.io/xsl-step-by-step/">
+<meta property="og:title" content="XSL Step by Step — Learn XSLT from scratch">
+<meta property="og:description" content="Free interactive XSLT tutorial: 16 parts, 32 live in-browser playgrounds. Covers XSLT 1.0, 2.0, 3.0, XPath, grouping, PDFs and more. Every example tested on real processors.">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="XSL Step by Step — Learn XSLT from scratch">
+<meta name="twitter:description" content="Free interactive XSLT tutorial: 16 parts, 32 live playgrounds. Run XSL transforms right in the browser. Covers XSLT 1.0, 2.0, 3.0, XPath and XSL-FO.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","name":"XSL Step by Step","url":"https://deepanshu-5288.github.io/xsl-step-by-step/","description":"A free, interactive XSLT tutorial covering XSLT 1.0, 2.0, 3.0, XPath, and XSL-FO. 16 parts with 32 live in-browser playgrounds and exercises with answers.","provider":{"@type":"Organization","name":"XSL Step by Step","url":"https://deepanshu-5288.github.io/xsl-step-by-step/"},"educationalLevel":"Beginner to Advanced","inLanguage":"en","isAccessibleForFree":true,"numberOfCredits":0,"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT4H"},"teaches":["XSLT 1.0","XSLT 2.0","XSLT 3.0","XPath","XSL-FO","XML transformation","JSON output","PDF generation"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in gutter">
+  <button class="iconbtn" id="menuBtn" type="button" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+  <a class="brand" href="#home"><span class="mark" aria-hidden="true">&lt;/&gt;</span><span class="name">XSL Step by Step</span></a>
+  <div class="search">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5 17 17"/></svg>
+    <input id="q" type="search" placeholder="Search… (press / to focus)" aria-label="Search the tutorial" title="Press / to focus search" autocomplete="off" spellcheck="false">
+    <div class="results" id="results" role="listbox" hidden></div>
+  </div>
+  <button class="prof-btn" id="profileBtn" type="button" aria-label="Your profile" title="Profile &amp; progress sync">
+  <span class="prof-initials" id="profInitials" aria-hidden="true">?</span>
+  <span class="prof-name-label" id="profName">Profile</span>
+</button>
+<button class="feedback-btn" id="feedbackBtn" type="button" aria-label="Send feedback" title="Report an issue or send feedback">
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 2.5h-15A1 1 0 0 0 1.5 3.5v9a1 1 0 0 0 1 1h3v3.5l4-3.5h8a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1z"/></svg>
+  <span class="feedback-btn-label">Feedback</span>
+</button>
+<button class="iconbtn" id="themeBtn" type="button" aria-label="Switch light or dark theme" title="Switch theme">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 11.5A6.5 6.5 0 0 1 8.5 3.5a6.5 6.5 0 1 0 8 8z"/></svg>
+  </button>
+</div></header>
+
+<div class="gutter">
+  <div class="shell">
+    <aside class="side" id="side" aria-label="Course map"></aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<!-- Profile modal -->
+<div class="modal-scrim" id="profileModal" hidden role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="profileModalTitle">Your profile</h2>
+      <button class="modal-close" type="button" aria-label="Close profile">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc">Your progress is saved in this browser only. Set a name so it feels like yours — and use the progress code to restore it on another device or browser.</p>
+      <div class="form-row"><label for="profNameInput">Your name</label><input id="profNameInput" type="text" placeholder="e.g. Asha" autocomplete="name" maxlength="40"></div>
+      <div class="form-row"><label for="profEmailInput">Email <span style="font-weight:400;text-transform:none">(optional — stays local, never sent)</span></label><input id="profEmailInput" type="email" placeholder="you@example.com" autocomplete="email"></div>
+      <div class="modal-footer">
+        <button class="btn" type="button" id="profCancelBtn">Cancel</button>
+        <button class="btn primary" type="button" id="profSaveBtn">Save</button>
+      </div>
+      <hr class="modal-hr">
+      <p style="font:600 14px var(--font-ui);margin:0 0 6px">Transfer progress to another device</p>
+      <p style="font-size:14px;color:var(--muted);margin:0 0 6px">Copy the code below, open this page on your other device, then click &ldquo;Import&rdquo; and paste it in.</p>
+      <div class="export-box" id="exportCode" aria-label="Progress export code" tabindex="0"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn" type="button" id="exportBtn">Copy progress code</button>
+        <button class="btn" type="button" id="importBtn">Import progress code</button>
+      </div>
+      <p class="form-note" id="exportNote"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Feedback modal -->
+<div class="modal-scrim" id="feedbackModal" hidden role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="feedbackModalTitle">Send feedback</h2>
+      <button class="modal-close" type="button" aria-label="Close feedback">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc">Found something wrong, missing, or confusing? Tell us — we read every report.</p>
+      <div class="form-row"><label for="fbName">Your name <span style="font-weight:400;text-transform:none">(optional)</span></label><input id="fbName" type="text" placeholder="Optional" autocomplete="name"></div>
+      <div class="form-row"><label for="fbType">Type of feedback</label>
+        <select id="fbType">
+          <option value="feedback">General feedback / suggestion</option>
+          <option value="wrong">Wrong or misleading content</option>
+          <option value="missing">Missing topic or detail</option>
+          <option value="bug">Something is broken</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-row"><label for="fbPart">Which part? <span style="font-weight:400;text-transform:none">(optional)</span></label>
+        <select id="fbPart"><option value="">— general / not part-specific —</option></select>
+      </div>
+      <div class="form-row"><label for="fbMsg">Your message</label><textarea id="fbMsg" placeholder="Describe what you found or what would help&hellip;" rows="5"></textarea></div>
+      <div class="modal-footer">
+        <button class="btn" type="button" id="fbCopyBtn">Copy &amp; send manually</button>
+        <button class="btn primary" type="button" id="fbEmailBtn">Open in email</button>
+      </div>
+      <p class="form-note" id="fbNote"></p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/hljs.bundle.js"></script>
+<script>(function(){
+if(typeof hljs==='undefined')return;
+var budget=250000;
+var codes=Array.prototype.slice.call(document.querySelectorAll('pre>code'));
+for(var i=0;i<codes.length;i++){
+var el=codes[i];
+if(el.hasAttribute('data-claude-hljs-claimed'))continue;
+var m=/(?:^|\s)language-(\S+)/.exec(el.className||'');
+if(!m||!hljs.getLanguage(m[1]))continue;
+if(el.children.length)continue;
+var src=(el.textContent||'').replace(/\n$/,'');
+if(src.length>50000||src.length>budget)continue;
+budget-=src.length;
+el.setAttribute('data-claude-hljs-claimed','1');
+try{
+var res=hljs.highlight(src,{language:m[1],ignoreIllegals:true});
+el.innerHTML=res.value;
+el.classList.add('hljs');
+}catch(e){}
+}
+})();</script>
+</body>
+</html>

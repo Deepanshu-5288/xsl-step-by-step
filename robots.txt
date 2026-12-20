@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deepanshu-5288.github.io/xsl-step-by-step/sitemap.xml
